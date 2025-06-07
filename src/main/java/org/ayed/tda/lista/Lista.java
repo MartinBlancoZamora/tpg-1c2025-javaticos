@@ -122,7 +122,7 @@ public class Lista<T> {
      */
     public void agregar(T dato, int indice) {
         if (indice < 0 || indice > cantidadDatos) {
-            throw new ExcepcionLista("El indice inválido es: " + indice);
+            throw new ExcepcionLista("Agregar: El índice inválido es: " + indice);
         }
 
         Nodo<T> nuevo = new Nodo<>(dato);
@@ -157,8 +157,28 @@ public class Lista<T> {
      * @throws ExcepcionLista si la lista está vacía.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (cantidadDatos == 0) {
+            throw new ExcepcionLista("Eliminar: La lista está vacia");
+        }
+
+        T datoEliminado;
+
+        if (cantidadDatos == 1) {
+            datoEliminado = primero.getDato();
+            primero = null;
+            ultimo = null;
+        } else {
+            Nodo<T> actual = primero;
+            while (actual.getSiguiente() != ultimo) {
+                actual = actual.getSiguiente();
+            }
+            datoEliminado = ultimo.getDato();
+            actual.setSiguiente(null);
+            ultimo = actual;
+        }
+
+        cantidadDatos--;
+        return datoEliminado;
     }
 
     /**
@@ -178,8 +198,35 @@ public class Lista<T> {
      * @return el dato eliminado.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("Eliminar: El índice inválido es: " + indice);
+        }
+
+        T datoEliminado;
+
+        if (indice == 0) {
+            datoEliminado = primero.getDato();
+            primero = primero.getSiguiente();
+            if (cantidadDatos == 1) {
+                ultimo = null;
+            }
+        } else {
+            Nodo<T> anterior = primero;
+            for (int i = 0; i < indice - 1; i++) {
+                anterior = anterior.getSiguiente();
+            }
+
+            Nodo<T> aEliminar = anterior.getSiguiente();
+            datoEliminado = aEliminar.getDato();
+            anterior.setSiguiente(aEliminar.getSiguiente());
+
+            if (aEliminar == ultimo) {
+                ultimo = anterior;
+            }
+        }
+
+        cantidadDatos--;
+        return datoEliminado;
     }
 
     /**
@@ -191,8 +238,16 @@ public class Lista<T> {
      * @throws ExcepcionLista si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("Dato: El índice fuera de rangon es: " + indice);
+        }
+
+        Nodo<T> actual = primero;
+        for (int i = 0; i < indice; i++) {
+            actual = actual.getSiguiente();
+        }
+
+        return actual.getDato();
     }
 
     /**
@@ -204,7 +259,16 @@ public class Lista<T> {
      * @throws ExcepcionLista si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= cantidadDatos) {
+            throw new ExcepcionLista("ModificarDato: El índice fuera de rangon es: " + indice);
+        }
+
+        Nodo<T> actual = primero;
+        for (int i = 0; i < indice; i++) {
+            actual = actual.getSiguiente();
+        }
+
+        actual.setDato(dato);
     }
 
     /**
@@ -214,7 +278,7 @@ public class Lista<T> {
      */
     public int tamanio() {
         // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -223,8 +287,8 @@ public class Lista<T> {
      * @return true si la lista está vacía.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+
+        return cantidadDatos == 0;
     }
 
     /**
