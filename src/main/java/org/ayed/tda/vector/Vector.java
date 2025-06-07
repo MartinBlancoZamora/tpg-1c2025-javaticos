@@ -10,7 +10,9 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector() {
-        // Implementar.
+        this.tamanioFisico = 2;
+        this.tamanioLogico = 0;
+        this.datos = (T[]) new Object[tamanioFisico];
     }
 
     /**
@@ -22,7 +24,33 @@ public class Vector<T> {
      */
     @SuppressWarnings("unchecked")
     public Vector(Vector<T> vector) {
-        // Implementar.
+        if (vector == null) {
+            throw new ExcepcionVector("El vector no puede ser nulo.");
+        }
+        this.tamanioFisico = vector.tamanioFisico;
+        this.tamanioLogico = vector.tamanioLogico;
+        this.datos = (T[]) new Object[tamanioFisico];
+
+        System.arraycopy(vector.datos, 0, this.datos, 0, tamanioLogico);
+    }
+
+    /**
+     * Redimensiona la capacidad del vector
+     *
+     * @param nuevoTamanio nuevo tamanio fisico del vector
+     * @throws ExcepcionVector si el tamanio es cero
+     *                         o si es negativo
+     */
+    private void redimensionar(int nuevoTamanio) {
+        if (nuevoTamanio < 1) {
+            throw new ExcepcionVector("La capacidad debe ser mayor a cero.");
+        }
+
+        T[] nuevoVector = (T[]) new Object[nuevoTamanio];
+        System.arraycopy(datos, 0, nuevoVector, 0, Math.min(tamanioFisico, nuevoTamanio));
+
+        datos = nuevoVector;
+        tamanioFisico = nuevoTamanio;
     }
 
     /**
@@ -31,7 +59,12 @@ public class Vector<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        if (tamanioLogico == tamanioFisico) {
+            redimensionar(tamanioFisico * 2);
+        }
+        datos[tamanioLogico] = dato;
+        tamanioLogico++;
+
     }
 
     /**
@@ -53,7 +86,20 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void agregar(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice > tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido.");
+        }
+
+        if (tamanioLogico == tamanioFisico) {
+            redimensionar(tamanioFisico * 2);
+        }
+
+        for (int i = tamanioLogico; i > indice; i--) {
+            datos[i] = datos[i - 1];
+        }
+
+        datos[indice] = dato;
+        tamanioLogico++;
     }
 
     /**
@@ -63,8 +109,19 @@ public class Vector<T> {
      * @throws ExcepcionVector si el vector está vacío.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0) {
+            throw new ExcepcionVector("El vector está vacío.");
+        }
+
+        T eliminado = datos[tamanioLogico - 1];
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+
+        if (tamanioLogico > 0 && tamanioLogico == tamanioFisico / 2) {
+            redimensionar(tamanioFisico / 2);
+        }
+
+        return eliminado;
     }
 
     /**
@@ -87,8 +144,27 @@ public class Vector<T> {
      *                         o si el índice no es válido.
      */
     public T eliminar(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (tamanioLogico == 0) {
+            throw new ExcepcionVector("El vector está vacío.");
+        }
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido.");
+        }
+
+        T eliminado = datos[indice];
+
+        for (int i = indice; i < tamanioLogico - 1; i++) {
+            datos[i] = datos[i + 1];
+        }
+
+        datos[tamanioLogico - 1] = null;
+        tamanioLogico--;
+
+        if (tamanioLogico > 0 && tamanioLogico == tamanioFisico / 2) {
+            redimensionar(tamanioFisico / 2);
+        }
+
+        return eliminado;
     }
 
     /**
@@ -101,8 +177,10 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public T dato(int indice) {
-        // Implementar.
-        return (T) new Object();
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido.");
+        }
+        return datos[indice];
     }
 
     /**
@@ -115,7 +193,11 @@ public class Vector<T> {
      * @throws ExcepcionVector si el índice no es válido.
      */
     public void modificarDato(T dato, int indice) {
-        // Implementar.
+        if (indice < 0 || indice >= tamanioLogico) {
+            throw new ExcepcionVector("Índice inválido.");
+        }
+
+        datos[indice] = dato;
     }
 
     /**
@@ -124,8 +206,7 @@ public class Vector<T> {
      * @return el tamaño del vector.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return tamanioLogico;
     }
 
     /**
@@ -137,8 +218,7 @@ public class Vector<T> {
      * @return el tamaño máximo del vector.
      */
     public int tamanioMaximo() {
-        // Implementar.
-        return 0;
+        return tamanioLogico;
     }
 
     /**
@@ -147,7 +227,6 @@ public class Vector<T> {
      * @return true si el vector está vacío.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return tamanioLogico == 0;
     }
 }
