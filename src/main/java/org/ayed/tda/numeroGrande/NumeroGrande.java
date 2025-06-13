@@ -306,7 +306,7 @@ public class NumeroGrande {
     /**
      * Divide este número (dividendo) con otro.
      *
-     * @param n2 Otro número (divisor).
+     * @param divisor Otro número (divisor).
      * @return el resultado de la división.
      * @throws ExcepcionNumeroGrande si el divisor es 0.
      */
