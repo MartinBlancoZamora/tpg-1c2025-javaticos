@@ -299,8 +299,7 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador() {
-        // Implementar.
-        return (Iterador<T>) new Object();
+        return new IteradorLista<>(this);
     }
 
     /**
@@ -314,7 +313,29 @@ public class Lista<T> {
      * @see Iterador
      */
     public Iterador<T> iterador(int indice) {
-        // Implementar.
-        return (Iterador<T>) new Object();
+        if (indice < 0 || indice > this.tamanio()) {
+            throw new ExcepcionLista("Iterador: el índice no es válido " + indice);
+        }
+        return new IteradorLista<>(this, indice);
+    }
+
+    /**
+     *
+     * @param indice Índice del dato a modificar. No puede ser negativo.
+     * @return el nodo en la posición especificada.
+     * @throws ExcepcionLista si el índice no es válido.
+     */
+    public Nodo<T> getNodo(int indice) {
+        if (indice < 0 || indice >= this.tamanio()) {
+            throw new ExcepcionLista("GetNodo: El índice fuera de rango: " + indice);
+        }
+
+        Nodo<T> actual = this.primero;
+        for (int i = 0; i < indice; i++) {
+            actual = actual.getSiguiente();
+        }
+
+        return actual;
+
     }
 }
