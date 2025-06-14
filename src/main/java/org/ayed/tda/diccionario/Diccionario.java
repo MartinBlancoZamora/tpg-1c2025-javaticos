@@ -89,8 +89,11 @@ public class Diccionario<C, V> {
         }
         this.factorDeCarga = factorDeCarga;
         this.tamanioTabla = calcularTamanioTabla(tamanio);
-        datos = new VectorEstatico<>(tamanioTabla);
         cantidadDatos = 0;
+        this.datos = new VectorEstatico<>(tamanioTabla);
+        for (int i = 0; i < tamanioTabla; i++) {
+            datos.agregar(new Lista<>());
+        }
     }
 
     /**
@@ -106,7 +109,7 @@ public class Diccionario<C, V> {
         }
         this.factorDeCarga = FACTOR_DEFAULT;
         this.tamanioTabla = calcularTamanioTabla(tamanio);
-        datos = new VectorEstatico<>(tamanioTabla);
+        this.datos = new VectorEstatico<>(tamanioTabla);
     }
 
     /**
@@ -117,6 +120,8 @@ public class Diccionario<C, V> {
      * @throws ExcepcionDiccionario si el diccionario es nulo.
      */
     public Diccionario(Diccionario<C, V> diccionario) {
+        if (diccionario == null) throw new ExcepcionDiccionario("El diccionario no puede ser nulo");
+
         this.factorDeCarga = diccionario.factorDeCarga;
         this.tamanioTabla = diccionario.tamanioTabla;
         datos = new VectorEstatico<>(tamanioTabla);
