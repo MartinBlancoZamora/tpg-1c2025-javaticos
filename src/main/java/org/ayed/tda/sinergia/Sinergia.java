@@ -143,15 +143,15 @@ public class Sinergia {
     /**
      * Devuelve la sinergia previamente calculada entre dos cartas.
      *
-     * @param c1 La primera carta.
-     * @param c2 La segunda carta.
+     * @param carta1 La primera carta.
+     * @param carata2 La segunda carta.
      * @return El valor entero de sinergia entre ambas cartas.
      * @throws IllegalArgumentException si alguna carta no pertenece al conjunto
      * original.
      */
-    public int obtenerSinergia(Carta c1, Carta c2) {
-        int i = indiceDeCarta(c1);
-        int j = indiceDeCarta(c2);
+    public int obtenerSinergia(Carta carta1, Carta carata2) {
+        int i = indiceDeCarta(carta1);
+        int j = indiceDeCarta(carata2);
         return sinergias[i][j];
     }
 
