@@ -81,7 +81,7 @@ public class Sinergia {
      * @return La sinergia calculada entre ambas cartas.
      */
 
-    private int calcularSinergiaEntre(Carta carta1, Carta carta2) {
+    public int calcularSinergiaEntre(Carta carta1, Carta carta2) {
         int sinergia = 0;
         int puntaje1 = puntajeBase(carta1);
         int puntaje2 = puntajeBase(carta2);
