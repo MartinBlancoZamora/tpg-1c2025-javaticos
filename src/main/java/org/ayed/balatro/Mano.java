@@ -5,12 +5,16 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
+import org.ayed.tda.sinergia.Sinergia;
 
 /**
- * Representa una mano de cartas y jokers. Usa una baraja francesa fija para repartir cartas.
+ * Representa una mano de cartas y jokers. Usa una baraja francesa fija para
+ * repartir cartas.
  */
 public class Mano {
+
     private static final int MAX_CARTAS = 5;
     private static final int MAX_JOKERS = 5;
     private static final String RUTA = "resultados.csv";
@@ -37,7 +41,8 @@ public class Mano {
     }
 
     /**
-     * Agrega una nueva carta de la baraja a la mano, si no se ha alcanzado el límite.
+     * Agrega una nueva carta de la baraja a la mano, si no se ha alcanzado el
+     * límite.
      */
     public void agregarCarta() {
         if (cantidadCartas < MAX_CARTAS) {
@@ -88,11 +93,24 @@ public class Mano {
             return;
         }
 
-        NumeroGrande sumaCartas = new NumeroGrande("0");
+        // Convertir cartas[] a Lista<Carta>
+        Lista<Carta> listaCartas = new Lista<>();
         for (int i = 0; i < cantidadCartas; i++) {
-            sumaCartas = sumaCartas.sumar(new NumeroGrande(String.valueOf(cartas[i].obtenerValor())));
+            listaCartas.agregar(cartas[i]);
         }
 
+        // Convertir Lista<Carta> a Carta[] usando método directo (no necesitas aArreglo)
+        Carta[] arregloCartas = new Carta[listaCartas.tamanio()];
+        for (int i = 0; i < listaCartas.tamanio(); i++) {
+            arregloCartas[i] = listaCartas.dato(i);
+        }
+
+        // Calcular sinergia total
+        Sinergia sinergia = new Sinergia(arregloCartas);
+        int puntajeBase = sinergia.puntajeMano(listaCartas);
+        NumeroGrande sumaCartas = new NumeroGrande(String.valueOf(puntajeBase));
+
+        // Sumar jokers como antes
         NumeroGrande sumaJokers = new NumeroGrande("0");
         for (int i = 0; i < cantidadJokers; i++) {
             sumaJokers = sumaJokers.sumar(new NumeroGrande(String.valueOf(jokers[i].obtenerValor())));
@@ -110,12 +128,13 @@ public class Mano {
 
         NumeroGrande puntaje = sumaCartas.multiplicar(sumaJokers);
         this.ultimoPuntaje = puntaje;
-        System.out.println("Suma de cartas: " + sumaCartas);
+
+        System.out.println("Puntaje cartas: " + sumaCartas);
         System.out.println("Suma de jokers: " + sumaJokers);
         System.out.println("---------------------");
-        System.out.println("Puntaje de la mano: " + puntaje);
+        System.out.println("Puntaje total de la mano: " + puntaje);
 
-        guardarPuntaje( jugador, ronda, sumaCartas, sumaJokers, puntaje);
+        guardarPuntaje(jugador, ronda, sumaCartas, sumaJokers, puntaje);
     }
 
     /**
@@ -131,7 +150,7 @@ public class Mano {
      *
      * @param sumaCartas La suma total de los valores de las cartas.
      * @param sumaJokers La suma total de los valores de los jokers.
-     * @param puntaje    El resultado final del cálculo.
+     * @param puntaje El resultado final del cálculo.
      */
     private void guardarPuntaje(String jugador, int ronda, NumeroGrande sumaCartas, NumeroGrande sumaJokers, NumeroGrande puntaje) {
         String fechaHora = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
