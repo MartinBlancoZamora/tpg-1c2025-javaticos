@@ -3,11 +3,14 @@ package org.ayed.balatro;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
-import org.ayed.tda.vector.Vector;
+
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.sinergia.Sinergia;
+import org.ayed.tda.trampas.fuerzaBruta;
+import org.ayed.tda.vector.Vector;
 
 public class Partida {
+
     private static final int[] OBJETIVOS_RONDA = {100, 200, 300};
     private final Scanner scanner;
     private int puntajeTotal;
@@ -56,11 +59,11 @@ public class Partida {
                         break;
                     case 3:
                         mano.eliminarCartaPorConsola(scanner);
-                        break;                    
+                        break;
                     case 4:
                         mano.agregarJoker();
                         break;
-                    case 5: 
+                    case 5:
                         mano.eliminarJokeraPorConsola(scanner);
                         break;
                     case 6:
@@ -77,7 +80,55 @@ public class Partida {
                         }
                         break;
                     case 7:
-                        System.out.println("Trampa aún no implementada.");
+                        BarajaFrancesa baraja = mano.getBaraja(); // Usamos la baraja ya en uso
+                        Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
+
+                        System.out.println("\n--- Mano Generada con Trampa Fuerza Bruta ---");
+                        for (int i = 0; i < mejorFB.tamanio(); i++) {
+                            Carta c = mejorFB.dato(i);
+                            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
+                        }
+
+                        // Crear arreglo de cartas para construir Sinergia
+                        Vector<Carta> vectorCartasFB = mano.getBaraja().obtenerCartas();
+                        Carta[] arregloFB = new Carta[vectorCartasFB.tamanio()];
+                        for (int i = 0; i < vectorCartasFB.tamanio(); i++) {
+                            arregloFB[i] = vectorCartasFB.dato(i);
+                        }
+
+                        Sinergia sinergiaFB = new Sinergia(arregloFB);
+                        int puntajeFB = sinergiaFB.puntajeMano(mejorFB);
+
+                        // Generar 5 jokers como en el caso 8
+                        Joker[] jokersFB = new Joker[5];
+                        int sumaJokersFB = 0;
+                        System.out.println("\nJokers generados:");
+                        for (int i = 0; i < 5; i++) {
+                            jokersFB[i] = new Joker();
+                            int valor = jokersFB[i].obtenerValor();
+                            sumaJokersFB += valor;
+                            System.out.println("- Joker con valor " + valor);
+                        }
+
+                        int multiplicadorFB;
+                        if (sumaJokersFB == 0) {
+                            multiplicadorFB = 1;
+                        } else {
+                            multiplicadorFB = sumaJokersFB;
+                        }
+                        int puntajeTotalFB = puntajeFB * multiplicadorFB;
+                        System.out.println("Puntaje total (fuerza bruta): " + puntajeTotalFB);
+
+                        puntajeTotal += puntajeTotalFB;
+                        rondaAlcanzada = ronda + 1;
+
+                        if (puntajeTotalFB >= OBJETIVOS_RONDA[ronda]) {
+                            System.out.println("¡Superaste el objetivo con trampa fuerza bruta!");
+                            jugando = false;
+                        } else {
+                            System.out.println("No alcanzaste el objetivo. Fin de la partida.");
+                            return;
+                        }
                         break;
                     case 8:
                         Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(mano.getBaraja(), OBJETIVOS_RONDA[ronda]);
@@ -122,14 +173,14 @@ public class Partida {
                         }
 
                         break;
-                    case 9: 
+                    case 9:
                         System.out.println("Trampa aún no implementada.");
                         break;
 
                     default:
                         System.out.println("Opción inválida.");
                         break;
-                }   
+                }
             }
         }
 
@@ -146,4 +197,4 @@ public class Partida {
         String fechaHora = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         return new RegistroClasificacion(fechaHora, jugador, puntajeTotal, rondaAlcanzada);
     }
-} 
+}

@@ -80,7 +80,6 @@ public class Sinergia {
      * @param carta2 La segunda carta.
      * @return La sinergia calculada entre ambas cartas.
      */
-
     public int calcularSinergiaEntre(Carta carta1, Carta carta2) {
         int sinergia = 0;
         int puntaje1 = puntajeBase(carta1);
@@ -152,6 +151,9 @@ public class Sinergia {
     public int obtenerSinergia(Carta carta1, Carta carata2) {
         int i = indiceDeCarta(carta1);
         int j = indiceDeCarta(carata2);
+        System.out.println(carta1.obtenerValor() + " de " + carta1.obtenerPalo()
+                + " <-> " + carata2.obtenerValor() + " de " + carata2.obtenerPalo()
+                + " => Sinergia: " + sinergias[i][j]);
         return sinergias[i][j];
     }
 
