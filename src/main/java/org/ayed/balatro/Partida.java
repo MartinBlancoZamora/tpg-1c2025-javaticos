@@ -3,6 +3,8 @@ package org.ayed.balatro;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
+
+import org.ayed.tda.numeroGrande.NumeroGrande;
 import org.ayed.tda.vector.Vector;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.sinergia.Sinergia;
@@ -112,7 +114,7 @@ public class Partida {
 
                         puntajeTotal += puntajeTotalRonda;
                         rondaAlcanzada = ronda + 1;
-
+                        mano.guardarPuntaje(jugador, ronda + 1, new NumeroGrande(String.valueOf(puntajeRonda)), new NumeroGrande(String.valueOf(sumaJokers)), new NumeroGrande(String.valueOf(puntajeTotalRonda)));
                         if (puntajeTotalRonda >= OBJETIVOS_RONDA[ronda]) {
                             System.out.println("¡Superaste el objetivo con trampa!");
                             jugando = false;
