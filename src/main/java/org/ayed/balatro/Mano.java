@@ -4,6 +4,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
 
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
@@ -129,7 +130,7 @@ public class Mano {
         NumeroGrande puntaje = sumaCartas.multiplicar(sumaJokers);
         this.ultimoPuntaje = puntaje;
 
-        System.out.println("Puntaje cartas: " + sumaCartas);
+        System.out.println("Puntaje base: " + sumaCartas);
         System.out.println("Suma de jokers: " + sumaJokers);
         System.out.println("---------------------");
         System.out.println("Puntaje total de la mano: " + puntaje);
@@ -162,4 +163,114 @@ public class Mano {
             System.out.println("Error al guardar el puntaje: " + e.getMessage());
         }
     }
+
+    /**
+     * Muestra por consola las cartas y jokers actualmente presentes en la mano.
+     *
+     * Imprime primero la lista de cartas con su valor y palo, seguido de la
+     * lista de jokers con su valor. Si no hay cartas o jokers, simplemente no
+     * imprimirá elementos en esas secciones.
+     */
+    public void verMano() {
+        System.out.println("\nCartas en la mano:");
+        for (int i = 0; i < cantidadCartas; i++) {
+            System.out.println(i + 1 + ") " + cartas[i].obtenerValor() + " de " + cartas[i].obtenerPalo());
+        }
+
+        System.out.println("\nJokers en la mano:");
+        for (int i = 0; i < cantidadJokers; i++) {
+            System.out.println("- Joker con valor " + jokers[i].obtenerValor());
+        }
+    }
+
+    /**
+     * Pide al usuario por consola el índice de la carta a quitar (del 1 al 5),
+     * valida el índice y llama a quitarCarta para eliminarla.
+     *
+     * @param scanner Scanner para leer la entrada del usuario.
+     */
+    public void eliminarCartaPorConsola(Scanner scanner) {
+        System.out.print("Ingresa el índice de la carta a quitar: ");
+        int indice = scanner.nextInt();
+        if (indice >= 1 && indice <= cantidadCartas) {
+            eliminarCarta(indice - 1);
+        } else {
+            System.out.println("Índice fuera de rango. Debe estar entre 1 y " + cantidadCartas + ".");
+        }
+    }
+
+    /**
+     * Elimina la carta en la posición especificada y desplaza las siguientes
+     * cartas para mantener el arreglo compacto.
+     *
+     * @param indice índice basado en cero de la carta a quitar.
+     */
+    public void eliminarCarta(int indice) {
+        if (indice < 0 || indice >= cantidadCartas) {
+            System.out.println("Índice inválido para quitar carta.");
+            return;
+        }
+        System.out.println("Se elimino la carta: " + cartas[indice].obtenerValor() + " de " + cartas[indice].obtenerPalo());
+
+        // Desplazar cartas hacia la izquierda para llenar el hueco
+        for (int i = indice; i < cantidadCartas - 1; i++) {
+            cartas[i] = cartas[i + 1];
+        }
+        cartas[cantidadCartas - 1] = null; // Limpiar último espacio
+        cantidadCartas--;
+    }
+
+    public void eliminarJokeraPorConsola(Scanner scanner) {
+        System.out.print("Ingresa el índice del joker a quitar: ");
+        int indice = scanner.nextInt();
+        if (indice >= 1 && indice <= cantidadCartas) {
+            eliminarJoker(indice - 1);
+        } else {
+            System.out.println("Índice fuera de rango. Debe estar entre 1 y " + cantidadCartas + ".");
+        }
+    }
+
+    public void eliminarJoker(int indice) {
+        if (indice < 0 || indice >= cantidadJokers) {
+            System.out.println("Índice inválido para quitar carta.");
+            return;
+        }
+        System.out.println("Se elimino el joker: " + jokers[indice].obtenerValor());
+
+        // Desplazar cartas hacia la izquierda para llenar el hueco
+        for (int i = indice; i < cantidadCartas - 1; i++) {
+            jokers[i] = jokers[i + 1];
+        }
+        jokers[cantidadJokers - 1] = null; // Limpiar último espacio
+        cantidadJokers--;
+    }
+
+    /**
+     * Devuelve el Joker en la posición dada si existe.
+     *
+     * @param indice Posición del Joker (entre 0 y MAX_JOKERS-1).
+     * @return El Joker en la posición indicada o null si no hay Joker en esa
+     * posición.
+     */
+    public Joker getJoker(int indice) {
+        if (indice >= 0 && indice < cantidadJokers) {
+            return jokers[indice];
+        }
+        return null;
+    }
+
+    /**
+     * Devuelve la carta en la posición especificada.
+     *
+     * @param indice Índice de la carta (0 a MAX_CARTAS - 1).
+     * @return La carta en esa posición, o null si no hay carta en ese índice.
+     */
+    public Carta getCarta(int indice) {
+        if (indice >= 0 && indice < cantidadCartas) {
+            return cartas[indice];
+        } else {
+            return null;
+        }
+    }
+
 }
