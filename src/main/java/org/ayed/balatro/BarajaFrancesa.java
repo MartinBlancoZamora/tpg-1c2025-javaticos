@@ -66,4 +66,18 @@ public class BarajaFrancesa {
             throw new RuntimeException("Error al sacar carta: " + e.getMessage());
         }
     }
+
+    /**
+     * Devuelve una copia del vector que contiene todas las cartas de la baraja.
+     *
+     * Esta copia puede utilizarse para acceder al conjunto completo de cartas
+     * (por ejemplo, para analizar sinergias o construir combinaciones) sin
+     * modificar el contenido interno de la baraja original.
+     *
+     * @return un nuevo {@code Vector<Carta>} con las cartas actuales de la baraja.
+     */
+    public Vector<Carta> obtenerCartas() {
+        return new Vector<>(cartas);
+    }
+
 }

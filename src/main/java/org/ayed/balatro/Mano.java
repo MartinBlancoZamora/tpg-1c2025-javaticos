@@ -273,4 +273,7 @@ public class Mano {
         }
     }
 
+    public BarajaFrancesa getBaraja(){
+        return baraja;
+    }
 }

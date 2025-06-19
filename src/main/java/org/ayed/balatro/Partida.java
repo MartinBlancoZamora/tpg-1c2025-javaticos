@@ -3,7 +3,9 @@ package org.ayed.balatro;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
-
+import org.ayed.tda.vector.Vector;
+import org.ayed.tda.lista.Lista;
+import org.ayed.tda.sinergia.Sinergia;
 
 public class Partida {
     private static final int[] OBJETIVOS_RONDA = {100, 200, 300};
@@ -78,7 +80,47 @@ public class Partida {
                         System.out.println("Trampa aún no implementada.");
                         break;
                     case 8:
-                        System.out.println("Trampa aún no implementada.");
+                        Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(mano.getBaraja(), OBJETIVOS_RONDA[ronda]);
+
+                        System.out.println("\n--- Mano Generada con Trampa Greedy ---");
+                        for (int i = 0; i < mejorMano.tamanio(); i++) {
+                            Carta c = mejorMano.dato(i);
+                            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
+                        }
+
+                        Vector<Carta> vectorCartas = mano.getBaraja().obtenerCartas();
+                        Carta[] arregloCartas = new Carta[vectorCartas.tamanio()];
+                        for (int i = 0; i < vectorCartas.tamanio(); i++) {
+                            arregloCartas[i] = vectorCartas.dato(i);
+                        }
+
+                        Sinergia sinergia = new Sinergia(arregloCartas);
+                        int puntajeRonda = sinergia.puntajeMano(mejorMano);
+
+                        Joker[] jokers = new Joker[5];
+                        int sumaJokers = 0;
+                        System.out.println("\nJokers generados:");
+                        for (int i = 0; i < 5; i++) {
+                            jokers[i] = new Joker();
+                            int valor = jokers[i].obtenerValor();
+                            sumaJokers += valor;
+
+                        }
+
+                        int puntajeTotalRonda = puntajeRonda * (sumaJokers == 0 ? 1 : sumaJokers);
+                        System.out.println("Puntaje total (greedy): " + puntajeTotalRonda);
+
+                        puntajeTotal += puntajeTotalRonda;
+                        rondaAlcanzada = ronda + 1;
+
+                        if (puntajeTotalRonda >= OBJETIVOS_RONDA[ronda]) {
+                            System.out.println("¡Superaste el objetivo con trampa!");
+                            jugando = false;
+                        } else {
+                            System.out.println("No alcanzaste el objetivo. Fin de la partida.");
+                            return;
+                        }
+
                         break;
                     case 9: 
                         System.out.println("Trampa aún no implementada.");
