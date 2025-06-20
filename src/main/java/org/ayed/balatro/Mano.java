@@ -153,7 +153,7 @@ public class Mano {
      * @param sumaJokers La suma total de los valores de los jokers.
      * @param puntaje El resultado final del cálculo.
      */
-    private void guardarPuntaje(String jugador, int ronda, NumeroGrande sumaCartas, NumeroGrande sumaJokers, NumeroGrande puntaje) {
+    public void guardarPuntaje(String jugador, int ronda, NumeroGrande sumaCartas, NumeroGrande sumaJokers, NumeroGrande puntaje) {
         String fechaHora = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         String linea = fechaHora + SEPARADOR + jugador + SEPARADOR + ronda + SEPARADOR + sumaCartas + SEPARADOR + sumaJokers + SEPARADOR + puntaje + "\n";
 

@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 import org.ayed.tda.lista.Lista;
+import org.ayed.tda.numeroGrande.NumeroGrande;
 import org.ayed.tda.sinergia.Sinergia;
 import org.ayed.tda.trampas.fuerzaBruta;
 import org.ayed.tda.vector.Vector;
@@ -16,7 +17,8 @@ public class Partida {
     private int puntajeTotal;
     private int rondaAlcanzada;
     private String jugador;
-
+    private final Joker[] jokers = new Joker[5];
+    private boolean jokersInicializados = false;
     public Partida(Scanner scanner) {
         this.scanner = scanner;
     }
@@ -148,22 +150,24 @@ public class Partida {
                         Sinergia sinergia = new Sinergia(arregloCartas);
                         int puntajeRonda = sinergia.puntajeMano(mejorMano);
 
-                        Joker[] jokers = new Joker[5];
                         int sumaJokers = 0;
                         System.out.println("\nJokers generados:");
-                        for (int i = 0; i < 5; i++) {
-                            jokers[i] = new Joker();
+                        for (int i = 0; i < jokers.length; i++) {
+                            if(!jokersInicializados){
+                                jokers[i] = new Joker();
+                            }
                             int valor = jokers[i].obtenerValor();
                             sumaJokers += valor;
-
+                            System.out.println("- Joker con valor " + valor);
                         }
+                        jokersInicializados = true;
 
                         int puntajeTotalRonda = puntajeRonda * (sumaJokers == 0 ? 1 : sumaJokers);
                         System.out.println("Puntaje total (greedy): " + puntajeTotalRonda);
 
                         puntajeTotal += puntajeTotalRonda;
                         rondaAlcanzada = ronda + 1;
-
+                        mano.guardarPuntaje(jugador, ronda + 1, new NumeroGrande(String.valueOf(puntajeRonda)), new NumeroGrande(String.valueOf(sumaJokers)), new NumeroGrande(String.valueOf(puntajeTotalRonda)));
                         if (puntajeTotalRonda >= OBJETIVOS_RONDA[ronda]) {
                             System.out.println("¡Superaste el objetivo con trampa!");
                             jugando = false;
