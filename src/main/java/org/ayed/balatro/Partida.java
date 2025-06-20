@@ -15,7 +15,8 @@ public class Partida {
     private int puntajeTotal;
     private int rondaAlcanzada;
     private String jugador;
-
+    private final Joker[] jokers = new Joker[5];
+    private boolean jokersInicializados = false;
     public Partida(Scanner scanner) {
         this.scanner = scanner;
     }
@@ -99,15 +100,17 @@ public class Partida {
                         Sinergia sinergia = new Sinergia(arregloCartas);
                         int puntajeRonda = sinergia.puntajeMano(mejorMano);
 
-                        Joker[] jokers = new Joker[5];
                         int sumaJokers = 0;
                         System.out.println("\nJokers generados:");
-                        for (int i = 0; i < 5; i++) {
-                            jokers[i] = new Joker();
+                        for (int i = 0; i < jokers.length; i++) {
+                            if(!jokersInicializados){
+                                jokers[i] = new Joker();
+                            }
                             int valor = jokers[i].obtenerValor();
                             sumaJokers += valor;
-
+                            System.out.println("- Joker con valor " + valor);
                         }
+                        jokersInicializados = true;
 
                         int puntajeTotalRonda = puntajeRonda * (sumaJokers == 0 ? 1 : sumaJokers);
                         System.out.println("Puntaje total (greedy): " + puntajeTotalRonda);
