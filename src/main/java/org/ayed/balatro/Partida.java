@@ -19,6 +19,7 @@ public class Partida {
     private String jugador;
     private final Joker[] jokers = new Joker[5];
     private boolean jokersInicializados = false;
+
     public Partida(Scanner scanner) {
         this.scanner = scanner;
     }
@@ -102,15 +103,16 @@ public class Partida {
                         int puntajeFB = sinergiaFB.puntajeMano(mejorFB);
 
                         // Generar 5 jokers como en el caso 8
-                        Joker[] jokersFB = new Joker[5];
                         int sumaJokersFB = 0;
-                        System.out.println("\nJokers generados:");
-                        for (int i = 0; i < 5; i++) {
-                            jokersFB[i] = new Joker();
-                            int valor = jokersFB[i].obtenerValor();
+                        for (int i = 0; i < jokers.length; i++) {
+                            if (!jokersInicializados) {
+                                jokers[i] = new Joker();
+                            }
+                            int valor = jokers[i].obtenerValor();
                             sumaJokersFB += valor;
                             System.out.println("- Joker con valor " + valor);
                         }
+                        jokersInicializados = true;
 
                         int multiplicadorFB;
                         if (sumaJokersFB == 0) {
@@ -123,6 +125,8 @@ public class Partida {
 
                         puntajeTotal += puntajeTotalFB;
                         rondaAlcanzada = ronda + 1;
+
+                        mano.guardarPuntaje(jugador, ronda + 1, new NumeroGrande(String.valueOf(puntajeFB)), new NumeroGrande(String.valueOf(sumaJokersFB)), new NumeroGrande(String.valueOf(puntajeTotalFB)));
 
                         if (puntajeTotalFB >= OBJETIVOS_RONDA[ronda]) {
                             System.out.println("¡Superaste el objetivo con trampa fuerza bruta!");
@@ -153,7 +157,7 @@ public class Partida {
                         int sumaJokers = 0;
                         System.out.println("\nJokers generados:");
                         for (int i = 0; i < jokers.length; i++) {
-                            if(!jokersInicializados){
+                            if (!jokersInicializados) {
                                 jokers[i] = new Joker();
                             }
                             int valor = jokers[i].obtenerValor();
