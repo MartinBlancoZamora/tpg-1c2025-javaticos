@@ -199,6 +199,30 @@ public class Sinergia {
         return total;
     }
 
+        /**
+     * Calcula el puntaje total de una mano (lista ordenada) de cartas, sumando
+     * puntajes base y las sinergias entre cartas consecutivas.
+     *
+     * @param mano Lista ordenada de cartas.
+     * @return Puntaje total de la mano considerando sinergias.
+     */
+    public int puntajeManoGenerativo(Lista<Carta> mano) {
+        int total = 0;
+
+        for (int i = 0; i < mano.tamanio(); i++) {
+            total += puntajeBase(mano.dato(i));
+        }
+
+        for (int k = 0; k < mano.tamanio() - 1; k++) {
+            Carta c1 = mano.dato(k);
+            Carta c2 = mano.dato(k + 1);
+            int sinergia = obtenerSinergia(c1, c2);
+            total += sinergia;
+        }
+
+        return total;
+    }
+
     /**
      * Imprime, para cada carta, la sinergia más alta que tiene con otra carta
      * del conjunto.

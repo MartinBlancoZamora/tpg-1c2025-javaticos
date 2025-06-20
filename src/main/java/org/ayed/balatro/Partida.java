@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
+import org.ayed.balatro.generativo.AlgoritmoGenerativo;
+
 public class Partida {
 
     private static final int[] OBJETIVOS_RONDA = {100, 200, 300};
@@ -89,7 +91,11 @@ public class Partida {
                         break;
 
                     case 9:
-                        System.out.println("Trampa aún no implementada.");
+                        AlgoritmoGenerativo algo = new AlgoritmoGenerativo(5, 5, new BarajaFrancesa());
+                        mano = algo.generarMejorMano();
+                        System.out.println("\n--- Mano Generada con Trampa generativa ---");
+                        mano.completarJokers();
+                        mano.verMano();
                         break;
 
                     default:
