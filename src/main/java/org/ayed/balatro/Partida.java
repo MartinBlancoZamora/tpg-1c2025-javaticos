@@ -98,11 +98,12 @@ public class Partida {
                         for (int i = 0; i < vectorCartasFB.tamanio(); i++) {
                             arregloFB[i] = vectorCartasFB.dato(i);
                         }
-
+                        System.out.println("-----------------------------------------");
                         Sinergia sinergiaFB = new Sinergia(arregloFB);
                         int puntajeFB = sinergiaFB.puntajeMano(mejorFB);
 
                         // Generar 5 jokers como en el caso 8
+                        System.out.println("-----------------------------------------");
                         int sumaJokersFB = 0;
                         for (int i = 0; i < jokers.length; i++) {
                             if (!jokersInicializados) {
@@ -113,7 +114,7 @@ public class Partida {
                             System.out.println("- Joker con valor " + valor);
                         }
                         jokersInicializados = true;
-
+                        System.out.println("-----------------------------------------");
                         int multiplicadorFB;
                         if (sumaJokersFB == 0) {
                             multiplicadorFB = 1;
@@ -150,12 +151,11 @@ public class Partida {
                         for (int i = 0; i < vectorCartas.tamanio(); i++) {
                             arregloCartas[i] = vectorCartas.dato(i);
                         }
-
+                        System.out.println("-----------------------------------------");
                         Sinergia sinergia = new Sinergia(arregloCartas);
                         int puntajeRonda = sinergia.puntajeMano(mejorMano);
-
+                        System.out.println("-----------------------------------------");
                         int sumaJokers = 0;
-                        System.out.println("\nJokers generados:");
                         for (int i = 0; i < jokers.length; i++) {
                             if (!jokersInicializados) {
                                 jokers[i] = new Joker();
@@ -165,7 +165,7 @@ public class Partida {
                             System.out.println("- Joker con valor " + valor);
                         }
                         jokersInicializados = true;
-
+                        System.out.println("-----------------------------------------");
                         int puntajeTotalRonda = puntajeRonda * (sumaJokers == 0 ? 1 : sumaJokers);
                         System.out.println("Puntaje total (greedy): " + puntajeTotalRonda);
 
