@@ -151,9 +151,6 @@ public class Sinergia {
     public int obtenerSinergia(Carta carta1, Carta carata2) {
         int i = indiceDeCarta(carta1);
         int j = indiceDeCarta(carata2);
-        System.out.println(carta1.obtenerValor() + " de " + carta1.obtenerPalo()
-                + " <-> " + carata2.obtenerValor() + " de " + carata2.obtenerPalo()
-                + " => Sinergia: " + sinergias[i][j]);
         return sinergias[i][j];
     }
 
@@ -189,10 +186,34 @@ public class Sinergia {
         }
 
         for (int k = 0; k < mano.tamanio() - 1; k++) {
-            total += obtenerSinergia(mano.dato(k), mano.dato(k + 1));
+            Carta c1 = mano.dato(k);
+            Carta c2 = mano.dato(k + 1);
+            int sinergia = obtenerSinergia(c1, c2);
+            // Acá imprimimos solo las sinergias usadas
+            System.out.println(c1.obtenerValor() + " de " + c1.obtenerPalo()
+                    + " <-> " + c2.obtenerValor() + " de " + c2.obtenerPalo()
+                    + " => Sinergia usada: " + sinergia);
+            total += sinergia;
         }
 
         return total;
+    }
+
+    /**
+     * Imprime, para cada carta, la sinergia más alta que tiene con otra carta
+     * del conjunto.
+     */
+    public void imprimirSinergia(Lista<Carta> mano) {
+        for (int i = 0; i < mano.tamanio(); i++) {
+            for (int j = i + 1; j < mano.tamanio(); j++) {
+                Carta carta1 = mano.dato(i);
+                Carta carta2 = mano.dato(j);
+                int sinergia = obtenerSinergia(carta1, carta2);
+                System.out.println(carta1.obtenerValor() + " de " + carta1.obtenerPalo()
+                        + " <-> " + carta2.obtenerValor() + " de " + carta2.obtenerPalo()
+                        + " => Sinergia: " + sinergia);
+            }
+        }
     }
 
 }

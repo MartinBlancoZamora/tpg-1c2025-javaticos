@@ -4,12 +4,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-import org.ayed.tda.lista.Lista;
-import org.ayed.tda.numeroGrande.NumeroGrande;
-import org.ayed.tda.sinergia.Sinergia;
-import org.ayed.tda.trampas.fuerzaBruta;
-import org.ayed.tda.vector.Vector;
-
 public class Partida {
 
     private static final int[] OBJETIVOS_RONDA = {100, 200, 300};
@@ -83,104 +77,17 @@ public class Partida {
                         }
                         break;
                     case 7:
-                        BarajaFrancesa baraja = mano.getBaraja(); // Usamos la baraja ya en uso
-                        Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
-
-                        System.out.println("\n--- Mano Generada con Trampa Fuerza Bruta ---");
-                        for (int i = 0; i < mejorFB.tamanio(); i++) {
-                            Carta c = mejorFB.dato(i);
-                            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
-                        }
-
-                        // Crear arreglo de cartas para construir Sinergia
-                        Vector<Carta> vectorCartasFB = mano.getBaraja().obtenerCartas();
-                        Carta[] arregloFB = new Carta[vectorCartasFB.tamanio()];
-                        for (int i = 0; i < vectorCartasFB.tamanio(); i++) {
-                            arregloFB[i] = vectorCartasFB.dato(i);
-                        }
-                        System.out.println("-----------------------------------------");
-                        Sinergia sinergiaFB = new Sinergia(arregloFB);
-                        int puntajeFB = sinergiaFB.puntajeMano(mejorFB);
-
-                        // Generar 5 jokers como en el caso 8
-                        System.out.println("-----------------------------------------");
-                        int sumaJokersFB = 0;
-                        for (int i = 0; i < jokers.length; i++) {
-                            if (!jokersInicializados) {
-                                jokers[i] = new Joker();
-                            }
-                            int valor = jokers[i].obtenerValor();
-                            sumaJokersFB += valor;
-                            System.out.println("- Joker con valor " + valor);
-                        }
-                        jokersInicializados = true;
-                        System.out.println("-----------------------------------------");
-                        int multiplicadorFB;
-                        if (sumaJokersFB == 0) {
-                            multiplicadorFB = 1;
-                        } else {
-                            multiplicadorFB = sumaJokersFB;
-                        }
-                        int puntajeTotalFB = puntajeFB * multiplicadorFB;
-                        System.out.println("Puntaje total (fuerza bruta): " + puntajeTotalFB);
-
-                        puntajeTotal += puntajeTotalFB;
+                        mano.jugarFuerzaBruta(jugador, ronda, jokers, jokersInicializados,OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
-
-                        mano.guardarPuntaje(jugador, ronda + 1, new NumeroGrande(String.valueOf(puntajeFB)), new NumeroGrande(String.valueOf(sumaJokersFB)), new NumeroGrande(String.valueOf(puntajeTotalFB)));
-
-                        if (puntajeTotalFB >= OBJETIVOS_RONDA[ronda]) {
-                            System.out.println("¡Superaste el objetivo con trampa fuerza bruta!");
-                            jugando = false;
-                        } else {
-                            System.out.println("No alcanzaste el objetivo. Fin de la partida.");
-                            return;
-                        }
+                        jugando = false;
                         break;
+
                     case 8:
-                        Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(mano.getBaraja(), OBJETIVOS_RONDA[ronda]);
-
-                        System.out.println("\n--- Mano Generada con Trampa Greedy ---");
-                        for (int i = 0; i < mejorMano.tamanio(); i++) {
-                            Carta c = mejorMano.dato(i);
-                            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
-                        }
-
-                        Vector<Carta> vectorCartas = mano.getBaraja().obtenerCartas();
-                        Carta[] arregloCartas = new Carta[vectorCartas.tamanio()];
-                        for (int i = 0; i < vectorCartas.tamanio(); i++) {
-                            arregloCartas[i] = vectorCartas.dato(i);
-                        }
-                        System.out.println("-----------------------------------------");
-                        Sinergia sinergia = new Sinergia(arregloCartas);
-                        int puntajeRonda = sinergia.puntajeMano(mejorMano);
-                        System.out.println("-----------------------------------------");
-                        int sumaJokers = 0;
-                        for (int i = 0; i < jokers.length; i++) {
-                            if (!jokersInicializados) {
-                                jokers[i] = new Joker();
-                            }
-                            int valor = jokers[i].obtenerValor();
-                            sumaJokers += valor;
-                            System.out.println("- Joker con valor " + valor);
-                        }
-                        jokersInicializados = true;
-                        System.out.println("-----------------------------------------");
-                        int puntajeTotalRonda = puntajeRonda * (sumaJokers == 0 ? 1 : sumaJokers);
-                        System.out.println("Puntaje total (greedy): " + puntajeTotalRonda);
-
-                        puntajeTotal += puntajeTotalRonda;
+                        mano.jugarGreedy(jugador, ronda, jokers, jokersInicializados, OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
-                        mano.guardarPuntaje(jugador, ronda + 1, new NumeroGrande(String.valueOf(puntajeRonda)), new NumeroGrande(String.valueOf(sumaJokers)), new NumeroGrande(String.valueOf(puntajeTotalRonda)));
-                        if (puntajeTotalRonda >= OBJETIVOS_RONDA[ronda]) {
-                            System.out.println("¡Superaste el objetivo con trampa!");
-                            jugando = false;
-                        } else {
-                            System.out.println("No alcanzaste el objetivo. Fin de la partida.");
-                            return;
-                        }
-
+                        jugando = false;
                         break;
+
                     case 9:
                         System.out.println("Trampa aún no implementada.");
                         break;
