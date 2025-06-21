@@ -57,12 +57,14 @@ public class Partida {
                         mano.verMano();
                         break;
                     case 3:
+                        mano.verCarta();
                         mano.eliminarCartaPorConsola(scanner);
                         break;
                     case 4:
                         mano.agregarJoker();
                         break;
                     case 5:
+                        mano.verJoker();
                         mano.eliminarJokeraPorConsola(scanner);
                         break;
                     case 6:
@@ -79,13 +81,13 @@ public class Partida {
                         }
                         break;
                     case 7:
-                        mano.jugarFuerzaBruta(jugador, ronda, jokersInicializados,OBJETIVOS_RONDA);
+                        mano.jugarFuerzaBruta(jugador, ronda, OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;
 
                     case 8:
-                        mano.jugarGreedy(jugador, ronda, jokers, jokersInicializados, OBJETIVOS_RONDA);
+                        mano.jugarGreedy(jugador, ronda,  OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;

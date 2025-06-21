@@ -26,6 +26,7 @@ public class Mano {
     private final Carta[] cartas;
     private final Joker[] jokers;
     private final Joker[] joker = new Joker[5];
+    private boolean jokersGenerados = false;
     private int cantidadCartas;
     private int cantidadJokers;
     private final BarajaFrancesa baraja;
@@ -65,6 +66,7 @@ public class Mano {
 
     /**
      * Agrega la carta que se pasa por parametro a la mano
+     *
      * @param carta que se quiere agregar
      */
     public void agregarCarta(Carta carta) {
@@ -126,7 +128,8 @@ public class Mano {
     }
 
     /**
-     * Agrega un Joker a la colección, si no se ha alcanzado el límite. pero sin el mensaje en consola
+     * Agrega un Joker a la colección, si no se ha alcanzado el límite. pero sin
+     * el mensaje en consola
      */
     public void agregarJokerSinMensaje() {
         if (cantidadJokers < MAX_JOKERS) {
@@ -140,12 +143,11 @@ public class Mano {
     /*
      * Completa los jokers de la mano actual
      */
-    public void completarJokers(){
+    public void completarJokers() {
         for (int i = 0; i < MAX_JOKERS; i++) {
             agregarJokerSinMensaje();
         }
     }
-
 
     /**
      * Elimina un Joker si hay al menos uno en la colección.
@@ -291,15 +293,34 @@ public class Mano {
      * imprimirá elementos en esas secciones.
      */
     public void verMano() {
+        if (cantidadCartas == 0 && cantidadJokers == 0) {
+            System.out.println("\n------------");
+            System.out.println("\nActualmente no tiene un maso para visualizar.");
+            System.out.println("\n------------");
+        }
+        verCarta();
+        verJoker();
+    }
+
+    public void verCarta() {
+        if (cantidadCartas == 0) {
+            return;
+        }
         System.out.println("\nCartas en la mano:");
         for (int i = 0; i < cantidadCartas; i++) {
             System.out.println(i + 1 + ") " + cartas[i].obtenerValor() + " de " + cartas[i].obtenerPalo());
         }
+    }
 
+    public void verJoker() {
+        if (cantidadJokers == 0) {
+            return;
+        }
         System.out.println("\nJokers en la mano:");
         for (int i = 0; i < cantidadJokers; i++) {
-            System.out.println("- Joker con valor " + jokers[i].obtenerValor());
+            System.out.println(i + 1 + ") Joker con valor " + jokers[i].obtenerValor());
         }
+
     }
 
     /**
@@ -309,6 +330,13 @@ public class Mano {
      * @param scanner Scanner para leer la entrada del usuario.
      */
     public void eliminarCartaPorConsola(Scanner scanner) {
+        if (cantidadCartas == 0) {
+            System.out.println("\n------------");
+            System.out.println("\nNo tiene cartas para eliminar");
+            System.out.println("\n------------");
+            return;
+        }
+
         System.out.print("Ingresa el índice de la carta a quitar: ");
         int indice = scanner.nextInt();
         if (indice >= 1 && indice <= cantidadCartas) {
@@ -340,6 +368,12 @@ public class Mano {
     }
 
     public void eliminarJokeraPorConsola(Scanner scanner) {
+        if (cantidadJokers == 0) {
+            System.out.println("\n------------");
+            System.out.println("\n No tiene jokers para eliminar");
+            System.out.println("\n------------");
+            return;
+        }
         System.out.print("Ingresa el índice del joker a quitar: ");
         int indice = scanner.nextInt();
         if (indice >= 1 && indice <= cantidadCartas) {
@@ -350,6 +384,10 @@ public class Mano {
     }
 
     public void eliminarJoker(int indice) {
+        if (cantidadJokers == 0) {
+            System.out.println("No tiene cartas para eliminar");
+            return;
+        }
         if (indice < 0 || indice >= cantidadJokers) {
             System.out.println("Índice inválido para quitar carta.");
             return;
@@ -396,8 +434,8 @@ public class Mano {
         return baraja;
     }
 
-    public void jugarFuerzaBruta(String jugador, int ronda, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
-        BarajaFrancesa baraja = this.getBaraja(); // Usa la baraja ya asociada a la mano
+    public void jugarFuerzaBruta(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
+        BarajaFrancesa baraja = this.getBaraja();
         Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
 
         System.out.println("\n--- Mano Generada con Trampa Fuerza Bruta ---");
@@ -406,7 +444,7 @@ public class Mano {
             System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
         }
 
-        org.ayed.tda.vector.Vector<Carta> vectorCartasFB = baraja.obtenerCartas();
+        Vector<Carta> vectorCartasFB = baraja.obtenerCartas();
         Carta[] arregloFB = new Carta[vectorCartasFB.tamanio()];
         for (int i = 0; i < vectorCartasFB.tamanio(); i++) {
             arregloFB[i] = vectorCartasFB.dato(i);
@@ -419,13 +457,14 @@ public class Mano {
         System.out.println("-----------------------------------------");
         int sumaJokersFB = 0;
         for (int i = 0; i < joker.length; i++) {
-            if (!jokersInicializados) {
+            if (!jokersGenerados) {
                 joker[i] = new Joker();
             }
             int valor = joker[i].obtenerValor();
             sumaJokersFB += valor;
             System.out.println("- Joker con valor " + valor);
         }
+        jokersGenerados = true;
 
         int multiplicadorFB = (sumaJokersFB == 0) ? 1 : sumaJokersFB;
 
@@ -446,7 +485,7 @@ public class Mano {
         }
     }
 
-    public void jugarGreedy(String jugador, int ronda, Joker[] joker, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
+    public void jugarGreedy(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
         Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(this.getBaraja(), OBJETIVOS_RONDA[ronda]);
 
         System.out.println("\n--- Mano Generada con Trampa Greedy ---");
@@ -455,7 +494,7 @@ public class Mano {
             System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
         }
 
-       Vector<Carta> vectorCartas = this.getBaraja().obtenerCartas();
+        Vector<Carta> vectorCartas = this.getBaraja().obtenerCartas();
         Carta[] arregloCartas = new Carta[vectorCartas.tamanio()];
         for (int i = 0; i < vectorCartas.tamanio(); i++) {
             arregloCartas[i] = vectorCartas.dato(i);
@@ -467,14 +506,15 @@ public class Mano {
 
         System.out.println("-----------------------------------------");
         int sumaJokers = 0;
-        for (int i = 0; i < jokers.length; i++) {
-            if (!jokersInicializados) {
-                jokers[i] = new Joker();
+        for (int i = 0; i < joker.length; i++) {
+            if (!jokersGenerados) {
+                joker[i] = new Joker();
             }
-            int valor = jokers[i].obtenerValor();
+            int valor = joker[i].obtenerValor();
             sumaJokers += valor;
             System.out.println("- Joker con valor " + valor);
         }
+        jokersGenerados = true;
 
         int multiplicador = (sumaJokers == 0) ? 1 : sumaJokers;
 
