@@ -11,7 +11,6 @@ public class Joker {
      */
     public Joker() {
         this.valor = RANDOM.nextInt(5) + 1;
-        System.out.println("Se agregó un Joker con valor: " + this.valor);
     }
 
     /**

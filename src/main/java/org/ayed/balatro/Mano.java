@@ -64,9 +64,71 @@ public class Mano {
     }
 
     /**
+     * Agrega la carta que se pasa por parametro a la mano
+     * @param carta que se quiere agregar
+     */
+    public void agregarCarta(Carta carta) {
+        if (cantidadCartas < MAX_CARTAS) {
+            if (baraja.quedanCartas()) {
+                cartas[cantidadCartas] = carta;
+                cantidadCartas++;
+            } else {
+                System.out.println("No quedan cartas en la baraja.");
+            }
+        } else {
+            System.out.println("No se pueden agregar más de " + MAX_CARTAS + " cartas.");
+        }
+    }
+
+    /**
+     * Agrega una nueva carta de la baraja a la mano, si no se ha alcanzado el
+     * límite. pero sin los mensajes por consola
+     */
+    public void agregarCartaSinMensaje() {
+        if (cantidadCartas < MAX_CARTAS) {
+            if (baraja.quedanCartas()) {
+                Carta nuevaCarta = baraja.sacarCarta();
+                cartas[cantidadCartas] = nuevaCarta;
+                cantidadCartas++;
+            } else {
+                System.out.println("No quedan cartas en la baraja.");
+            }
+        } else {
+            System.out.println("No se pueden agregar más de " + MAX_CARTAS + " cartas.");
+        }
+    }
+
+    /*
+     * Remplaza una carta de la mano
+     * 
+     * @param indice indice de la carta a remplazar
+     * @param carta la carta que tiene que agregarse al mazo 
+     */
+    public void remplazarCarta(int indice, Carta carta) {
+        if (indice >= MAX_CARTAS) {
+            throw new RuntimeException("Indice invalido");
+        }
+        cartas[indice] = carta;
+    }
+
+    /**
      * Agrega un Joker a la colección, si no se ha alcanzado el límite.
      */
     public void agregarJoker() {
+        if (cantidadJokers < MAX_JOKERS) {
+            Joker nuevaJoker = new Joker();
+            jokers[cantidadJokers] = nuevaJoker;
+            System.out.println("Se agregó un Joker con valor: " + nuevaJoker.obtenerValor());
+            cantidadJokers++;
+        } else {
+            System.out.println("No se pueden agregar más de " + MAX_JOKERS + " Jokers.");
+        }
+    }
+
+    /**
+     * Agrega un Joker a la colección, si no se ha alcanzado el límite. pero sin el mensaje en consola
+     */
+    public void agregarJokerSinMensaje() {
         if (cantidadJokers < MAX_JOKERS) {
             jokers[cantidadJokers] = new Joker();
             cantidadJokers++;
@@ -74,6 +136,16 @@ public class Mano {
             System.out.println("No se pueden agregar más de " + MAX_JOKERS + " Jokers.");
         }
     }
+
+    /*
+     * Completa los jokers de la mano actual
+     */
+    public void completarJokers(){
+        for (int i = 0; i < MAX_JOKERS; i++) {
+            agregarJokerSinMensaje();
+        }
+    }
+
 
     /**
      * Elimina un Joker si hay al menos uno en la colección.
@@ -139,6 +211,50 @@ public class Mano {
         System.out.println("Puntaje total de la mano: " + puntaje);
 
         guardarPuntaje(jugador, ronda, sumaCartas, sumaJokers, puntaje);
+    }
+
+    /**
+     * Calcula el puntaje de las cartas acutales
+     *
+     * @return puntaje final al simular la mano
+     */
+    public NumeroGrande calcularPuntaje() {
+        if (cantidadCartas == 0) {
+            System.out.println("No hay cartas en la mano.");
+            return new NumeroGrande();
+        }
+
+        // Convertir cartas[] a Lista<Carta>
+        Lista<Carta> listaCartas = new Lista<>();
+        for (int i = 0; i < cantidadCartas; i++) {
+            listaCartas.agregar(cartas[i]);
+        }
+
+        // Convertir Lista<Carta> a Carta[] usando método directo (no necesitas aArreglo)
+        Carta[] arregloCartas = new Carta[listaCartas.tamanio()];
+        for (int i = 0; i < listaCartas.tamanio(); i++) {
+            arregloCartas[i] = listaCartas.dato(i);
+        }
+
+        // Calcular sinergia total
+        Sinergia sinergia = new Sinergia(arregloCartas);
+        int puntajeBase = sinergia.puntajeManoGenerativo(listaCartas);
+        NumeroGrande sumaCartas = new NumeroGrande(String.valueOf(puntajeBase));
+
+        // Sumar jokers como antes
+        NumeroGrande sumaJokers = new NumeroGrande("0");
+        for (int i = 0; i < cantidadJokers; i++) {
+            sumaJokers = sumaJokers.sumar(new NumeroGrande(String.valueOf(jokers[i].obtenerValor())));
+        }
+
+        if (sumaJokers.toString().equals("0")) {
+            sumaJokers = new NumeroGrande("1");
+        }
+
+        NumeroGrande puntaje = sumaCartas.multiplicar(sumaJokers);
+        this.ultimoPuntaje = puntaje;
+        return puntaje;
+
     }
 
     /**
