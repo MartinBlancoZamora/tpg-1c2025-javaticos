@@ -302,6 +302,9 @@ public class Mano {
         verJoker();
     }
 
+    /**
+     * Muestra las cartas actualmente en la mano.
+     */
     public void verCarta() {
         if (cantidadCartas == 0) {
             return;
@@ -312,6 +315,9 @@ public class Mano {
         }
     }
 
+    /**
+     * Muestra los jokers actualmente en la mano.
+     */
     public void verJoker() {
         if (cantidadJokers == 0) {
             return;
@@ -367,6 +373,11 @@ public class Mano {
         cantidadCartas--;
     }
 
+    /**
+     * Solicita al usuario el índice de un joker a eliminar desde consola y lo elimina.
+     *
+     * @param scanner Scanner para leer la entrada del usuario.
+     */
     public void eliminarJokeraPorConsola(Scanner scanner) {
         if (cantidadJokers == 0) {
             System.out.println("\n------------");
@@ -383,6 +394,11 @@ public class Mano {
         }
     }
 
+    /**
+     * Elimina un joker del arreglo en la posición especificada.
+     *
+     * @param indice índice del joker a eliminar (basado en cero).
+     */
     public void eliminarJoker(int indice) {
         if (cantidadJokers == 0) {
             System.out.println("No tiene cartas para eliminar");
@@ -430,10 +446,24 @@ public class Mano {
         }
     }
 
+    /**
+     * Devuelve la baraja francesa asociada a la mano.
+     *
+     * @return la baraja utilizada para robar cartas
+     */
     public BarajaFrancesa getBaraja() {
         return baraja;
     }
 
+    /**
+     * Ejecuta la estrategia de trampa por fuerza bruta.
+     * Calcula el puntaje, muestra resultados, y guarda el registro.
+     * Si no se supera el objetivo, termina la partida.
+     *
+     * @param jugador nombre del jugador
+     * @param ronda número de la ronda actual
+     * @param OBJETIVOS_RONDA arreglo de puntajes objetivo por ronda
+     */
     public void jugarFuerzaBruta(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
         BarajaFrancesa baraja = this.getBaraja();
         Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
@@ -485,6 +515,15 @@ public class Mano {
         }
     }
 
+    /**
+     * Ejecuta la estrategia de trampa greedy.
+     * Calcula el puntaje, muestra resultados, y guarda el registro.
+     * Si no se supera el objetivo, termina la partida.
+     *
+     * @param jugador nombre del jugador
+     * @param ronda número de la ronda actual
+     * @param OBJETIVOS_RONDA arreglo de puntajes objetivo por ronda
+     */
     public void jugarGreedy(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
         Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(this.getBaraja(), OBJETIVOS_RONDA[ronda]);
 

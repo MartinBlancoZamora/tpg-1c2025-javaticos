@@ -6,23 +6,43 @@ import org.ayed.tda.lista.Lista;
 import org.ayed.tda.sinergia.Sinergia;
 import org.ayed.tda.vector.Vector;
 
+/**
+ * La clase {@code TrampaGreedy} implementa una estrategia para seleccionar la mejor mano posible
+ * de cartas utilizando un algoritmo greedy con cola de prioridad.
+ *
+ * <p>
+ * Se roban 10 cartas de una baraja y se busca generar la mejor mano de 5 cartas (MANO_MAXIMA) evaluando
+ * tanto el puntaje base de cada carta como la sinergia entre cartas.
+ * </p>
+ */
 public class TrampaGreedy {
 
     private static final int MANO_MAXIMA = 5;
     private static final int CARTAS_ROBADAS = 10;
 
-
+    /**
+     * Representa un camino parcial de construcción de mano de cartas,
+     * acumulando el puntaje base y sinergias.
+     */
     private static class Camino {
         Lista<Carta> cartas;
         int puntajeBase;
         int sinergiaTotal;
 
+        /**
+         * Constructor por defecto: crea un camino vacío.
+         */
         Camino() {
             cartas = new Lista<>();
             puntajeBase = 0;
             sinergiaTotal = 0;
         }
 
+        /**
+         * Constructor por copia.
+         *
+         * @param otro el camino a copiar
+         */
         Camino(Camino otro) {
             cartas = new Lista<>();
             for (int i = 0; i < otro.cartas.tamanio(); i++) {
@@ -32,11 +52,24 @@ public class TrampaGreedy {
             sinergiaTotal = otro.sinergiaTotal;
         }
 
+        /**
+         * Calcula el puntaje total de este camino.
+         *
+         * @return la suma del puntaje base y la sinergia total
+         */
         int puntajeTotal() {
             return puntajeBase + sinergiaTotal;
         }
     }
 
+    /**
+     * Genera una mano de cartas de tamaño máximo utilizando una estrategia greedy
+     * sobre un conjunto de cartas robadas de la baraja.
+     *
+     * @param baraja   la baraja desde la que se roban las cartas
+     * @param objetivo el puntaje objetivo a alcanzar
+     * @return una lista con las cartas seleccionadas que maximizan el puntaje (o alcanzan el objetivo)
+     */
     public static Lista<Carta> trampaGreedy(BarajaFrancesa baraja, int objetivo) {
         Vector<Carta> cartasRobadas = new Vector<>();
         for (int i = 0; i < CARTAS_ROBADAS && baraja.quedanCartas(); i++) {
@@ -102,6 +135,13 @@ public class TrampaGreedy {
         return mejor.cartas;
     }
 
+    /**
+     * Devuelve el puntaje base de una carta.
+     * Si la carta es un As el valor es 14
+     *
+     * @param carta la carta a evaluar
+     * @return el puntaje base de la carta
+     */
     private static int obtenerPuntajeBase(Carta carta) {
         return carta.obtenerValor() == 1 ? 14 : carta.obtenerValor();
     }

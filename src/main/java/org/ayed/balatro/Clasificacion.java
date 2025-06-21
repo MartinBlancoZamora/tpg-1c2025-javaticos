@@ -9,18 +9,45 @@ import java.io.IOException;
 
 import org.ayed.tda.vector.Vector;
 
+/**
+ * La clase {@code Clasificacion} administra una tabla de clasificación de jugadores,
+ * almacenando registros de partidas y permitiendo su visualización, carga desde archivo
+ * y guardado en archivo.
+ *
+ * Internamente, los registros se almacenan en un {@code Vector<RegistroClasificacion>},
+ * y se ordenan por puntaje antes de mostrarlos.
+ *
+ *
+ * Formato del archivo: CSV con 4 campos por línea (fechaHora, jugador, puntaje, ronda).
+ *
+ *
+ */
 public class Clasificacion {
     private final String archivo;
     private final Vector<RegistroClasificacion> clasificacion = new Vector<>();
 
+    /**
+     * Crea una nueva instancia de Clasificación asociada a un archivo determinado.
+     *
+     * @param archivo ruta del archivo de texto que se usará para cargar/guardar los registros
+     */
     public Clasificacion(String archivo) {
         this.archivo = archivo;
     }
 
+    /**
+     * Agrega un nuevo registro a la clasificación.
+     *
+     * @param registro el registro de clasificación a agregar
+     */
     public void agregar(RegistroClasificacion registro) {
         clasificacion.agregar(registro);
     }
 
+    /**
+     * Muestra por consola la tabla de clasificación ordenada por puntaje.
+     * También muestra si el jugador ganó (supero las 3 rondas) o no.
+     */
     public void mostrar() {
         ordenarPorPuntaje();
         System.out.println("\n--- Tabla de Clasificación ---");
@@ -33,6 +60,10 @@ public class Clasificacion {
         }
     }
 
+    /**
+     * Carga los registros de clasificación desde el archivo asociado.
+     *
+     */
     public void cargar() {
         File f = new File(archivo);
         if (!f.exists()) return;
@@ -51,6 +82,10 @@ public class Clasificacion {
         }
     }
 
+    /**
+     * Guarda todos los registros de clasificación en el archivo asociado,
+     * uno por línea en formato CSV.
+     */
     public void guardar() {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
             for (int i = 0; i < clasificacion.tamanio(); i++) {
@@ -62,6 +97,10 @@ public class Clasificacion {
         }
     }
 
+    /**
+     * Ordena el vector de clasificación en orden descendente por puntaje
+     * utilizando el algoritmo de burbujeo.
+     */
     private void ordenarPorPuntaje() {
         for (int i = 0; i < clasificacion.tamanio() - 1; i++) {
             for (int j = 0; j < clasificacion.tamanio() - i - 1; j++) {
