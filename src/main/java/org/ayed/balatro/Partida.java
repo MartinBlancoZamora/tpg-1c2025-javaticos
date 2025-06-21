@@ -77,7 +77,7 @@ public class Partida {
                         }
                         break;
                     case 7:
-                        mano.jugarFuerzaBruta(jugador, ronda, jokers, jokersInicializados,OBJETIVOS_RONDA);
+                        mano.jugarFuerzaBruta(jugador, ronda, jokersInicializados,OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;

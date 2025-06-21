@@ -10,6 +10,7 @@ import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 import org.ayed.tda.sinergia.Sinergia;
 import org.ayed.tda.trampas.fuerzaBruta;
+import org.ayed.tda.vector.Vector;
 
 /**
  * Representa una mano de cartas y jokers. Usa una baraja francesa fija para
@@ -24,6 +25,7 @@ public class Mano {
 
     private final Carta[] cartas;
     private final Joker[] jokers;
+    private final Joker[] joker = new Joker[5];
     private int cantidadCartas;
     private int cantidadJokers;
     private final BarajaFrancesa baraja;
@@ -278,7 +280,7 @@ public class Mano {
         return baraja;
     }
 
-    public void jugarFuerzaBruta(String jugador, int ronda, Joker[] jokers, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
+    public void jugarFuerzaBruta(String jugador, int ronda, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
         BarajaFrancesa baraja = this.getBaraja(); // Usa la baraja ya asociada a la mano
         Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
 
@@ -300,11 +302,11 @@ public class Mano {
 
         System.out.println("-----------------------------------------");
         int sumaJokersFB = 0;
-        for (int i = 0; i < jokers.length; i++) {
+        for (int i = 0; i < joker.length; i++) {
             if (!jokersInicializados) {
-                jokers[i] = new Joker();
+                joker[i] = new Joker();
             }
-            int valor = jokers[i].obtenerValor();
+            int valor = joker[i].obtenerValor();
             sumaJokersFB += valor;
             System.out.println("- Joker con valor " + valor);
         }
@@ -328,7 +330,7 @@ public class Mano {
         }
     }
 
-    public void jugarGreedy(String jugador, int ronda, Joker[] jokers, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
+    public void jugarGreedy(String jugador, int ronda, Joker[] joker, boolean jokersInicializados, int[] OBJETIVOS_RONDA) {
         Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(this.getBaraja(), OBJETIVOS_RONDA[ronda]);
 
         System.out.println("\n--- Mano Generada con Trampa Greedy ---");
@@ -337,7 +339,7 @@ public class Mano {
             System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
         }
 
-        org.ayed.tda.vector.Vector<Carta> vectorCartas = this.getBaraja().obtenerCartas();
+       Vector<Carta> vectorCartas = this.getBaraja().obtenerCartas();
         Carta[] arregloCartas = new Carta[vectorCartas.tamanio()];
         for (int i = 0; i < vectorCartas.tamanio(); i++) {
             arregloCartas[i] = vectorCartas.dato(i);
