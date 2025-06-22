@@ -10,6 +10,7 @@ import org.ayed.sinergia.Sinergia;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 import org.ayed.tda.vector.Vector;
+import org.ayed.trampas.FuerzaBruta;
 import org.ayed.trampas.TrampaGreedy;
 import org.ayed.trampas.fuerzaBruta;
 
@@ -471,8 +472,8 @@ public class Mano {
 
         System.out.println("\n--- Mano Generada con Trampa Fuerza Bruta ---");
         for (int i = 0; i < mejorFB.tamanio(); i++) {
-            Carta c = mejorFB.dato(i);
-            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
+            Carta carta = mejorFB.dato(i);
+            System.out.println("- " + carta.obtenerValor() + " de " + carta.obtenerPalo());
         }
 
         Vector<Carta> vectorCartasFB = baraja.obtenerCartas();
@@ -531,8 +532,8 @@ public class Mano {
 
         System.out.println("\n--- Mano Generada con Trampa Greedy ---");
         for (int i = 0; i < mejorMano.tamanio(); i++) {
-            Carta c = mejorMano.dato(i);
-            System.out.println("- " + c.obtenerValor() + " de " + c.obtenerPalo());
+            Carta carta = mejorMano.dato(i);
+            System.out.println("- " + carta.obtenerValor() + " de " + carta.obtenerPalo());
         }
 
         Vector<Carta> vectorCartas = this.getBaraja().obtenerCartas();
