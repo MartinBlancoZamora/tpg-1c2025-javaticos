@@ -7,10 +7,10 @@
 
 ## Integrantes:
 
-1. APELLIDO, NOMBRE - PADRÓN (Delegado)
-2. APELLIDO, NOMBRE - PADRÓN
-3. APELLIDO, NOMBRE - PADRÓN
-4. APELLIDO, NOMBRE - PADRÓN
+1. FAULIN, FACUNDO ANTONIO - 112811 (Delegado)
+2. BLANCO ZAMORA, MARTIN PABLO - 112447
+3. CAÑOLI, FACUNDO - 112299
+
 
 ## Entregables:
 
@@ -44,3 +44,16 @@ mvn test
 
 Si necesitan aclarar o justificar alguna decisión de implementación,
 lo pueden hacer escribiendo en esta sección del README.
+
+----Aclaracion----
+
+El programa cuenta con dos métodos principales: un main tradicional para la ejecución por consola y un mainFX,
+diseñado para brindar una experiencia de juego mediante una interfaz gráfica. Si bien este último no fue finalizado 
+por cuestiones de tiempo, decidimos incluirlo igualmente en la entrega.
+
+En dicho método es posible realizar una pequeña simulación que permite agregar cartas, añadir jokers, eliminar cartas
+específicas, quitar el último joker agregado, y finalmente, simular una mano. Aunque el botón de simulación no genera 
+una salida visible en la interfaz gráfica, la lógica se ejecuta correctamente y el resultado puede observarse en la terminal.
+
+
+En la carpeta doc se puede encontrar los UML pedidos con su respectivo codigo e imagen para facilitar la visualizacion.

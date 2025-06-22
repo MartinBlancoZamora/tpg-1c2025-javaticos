@@ -8,7 +8,8 @@ public class Pila<T> {
      * Constructor de Pila.
      */
     public Pila() {
-        // Implementar.
+        ultimo = null;
+        cantidadDatos = 0;
     }
 
     /**
@@ -19,7 +20,19 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila es nula.
      */
     public Pila(Pila<T> pila) {
-        // Implementar.
+        if (pila == null) {
+            throw new ExcepcionLista("La pila es nula");
+        }
+
+        Pila<T> aux = new Pila<T>();
+        Nodo<T> actual = pila.ultimo;
+        while (actual != null) {
+            aux.agregar(actual.dato);
+            actual = actual.anterior;
+        }
+        while (!aux.vacio()){
+            this.agregar(aux.eliminar());
+        }
     }
 
     /**
@@ -28,7 +41,14 @@ public class Pila<T> {
      * @param dato Dato a agregar.
      */
     public void agregar(T dato) {
-        // Implementar.
+        Nodo<T> nuevo = new Nodo<>(dato);
+        if (vacio()) {
+            ultimo = nuevo;
+        } else {
+            nuevo.anterior = ultimo;
+            ultimo = nuevo;
+        }
+        cantidadDatos++;
     }
 
     /**
@@ -38,8 +58,13 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila está vacía.
      */
     public T eliminar() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La lista esta vacia, no hay nada para eliminar.");
+        }
+        T auxiliar = ultimo.dato;
+        ultimo = ultimo.anterior;
+        cantidadDatos--;
+        return auxiliar;
     }
 
     /**
@@ -49,8 +74,10 @@ public class Pila<T> {
      * @throws ExcepcionLista si la pila está vacía.
      */
     public T siguiente() {
-        // Implementar.
-        return (T) new Object();
+        if (vacio()) {
+            throw new ExcepcionLista("La pila esta vacia");
+        }
+        return ultimo.dato;
     }
 
     /**
@@ -59,8 +86,7 @@ public class Pila<T> {
      * @return el tamaño de la pila.
      */
     public int tamanio() {
-        // Implementar.
-        return 0;
+        return cantidadDatos;
     }
 
     /**
@@ -69,7 +95,6 @@ public class Pila<T> {
      * @return true si la pila está vacía.
      */
     public boolean vacio() {
-        // Implementar.
-        return true;
+        return cantidadDatos == 0;
     }
 }
