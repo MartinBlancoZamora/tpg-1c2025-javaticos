@@ -81,6 +81,8 @@ public class Partida {
                     case 7:
                         puntaje = mano.jugarFuerzaBruta(jugador, ronda, OBJETIVOS_RONDA);
                         puntajeTotal += puntaje;
+                        System.out.println(puntaje);
+                        System.out.println(puntajeTotal);
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;

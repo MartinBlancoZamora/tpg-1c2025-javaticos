@@ -514,7 +514,7 @@ public class Mano {
             System.out.println("No alcanzaste el objetivo. Fin de la partida.");
             System.exit(0);
         }
-        return puntajeFB;
+        return puntajeTotalFB;
     }
 
     /**
@@ -578,7 +578,7 @@ public class Mano {
             System.out.println("No alcanzaste el objetivo. Fin de la partida.");
             System.exit(0);
         }
-        return puntajeRonda;
+        return puntajeTotalRonda;
     }
 
 }
