@@ -185,11 +185,11 @@ public class Sinergia {
             total += puntajeBase(mano.dato(i));
         }
 
+        System.out.println("Sinergia de la Mano:");
         for (int k = 0; k < mano.tamanio() - 1; k++) {
             Carta c1 = mano.dato(k);
             Carta c2 = mano.dato(k + 1);
             int sinergia = obtenerSinergia(c1, c2);
-            // Acá imprimimos solo las sinergias usadas
             System.out.println(c1.obtenerValor() + " de " + c1.obtenerPalo()
                     + " <-> " + c2.obtenerValor() + " de " + c2.obtenerPalo()
                     + " => Sinergia usada: " + sinergia);
