@@ -10,7 +10,6 @@ import org.ayed.sinergia.Sinergia;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
 import org.ayed.tda.vector.Vector;
-import org.ayed.trampas.FuerzaBruta;
 import org.ayed.trampas.TrampaGreedy;
 import org.ayed.trampas.fuerzaBruta;
 
