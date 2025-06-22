@@ -79,13 +79,15 @@ public class Partida {
                         }
                         break;
                     case 7:
-                        mano.jugarFuerzaBruta(jugador, ronda, OBJETIVOS_RONDA);
+                        puntaje = mano.jugarFuerzaBruta(jugador, ronda, OBJETIVOS_RONDA);
+                        puntajeTotal += puntaje;
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;
 
                     case 8:
-                        mano.jugarGreedy(jugador, ronda, OBJETIVOS_RONDA);
+                        puntaje = mano.jugarGreedy(jugador, ronda, OBJETIVOS_RONDA);
+                        puntajeTotal += puntaje;
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;

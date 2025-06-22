@@ -465,7 +465,7 @@ public class Mano {
      * @param ronda número de la ronda actual
      * @param OBJETIVOS_RONDA arreglo de puntajes objetivo por ronda
      */
-    public void jugarFuerzaBruta(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
+    public int jugarFuerzaBruta(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
         BarajaFrancesa baraja = this.getBaraja();
         Lista<Carta> mejorFB = fuerzaBruta.FuerzaBruta(baraja);
 
@@ -514,6 +514,7 @@ public class Mano {
             System.out.println("No alcanzaste el objetivo. Fin de la partida.");
             System.exit(0);
         }
+        return puntajeFB;
     }
 
     /**
@@ -525,7 +526,7 @@ public class Mano {
      * @param ronda número de la ronda actual
      * @param OBJETIVOS_RONDA arreglo de puntajes objetivo por ronda
      */
-    public void jugarGreedy(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
+    public int jugarGreedy(String jugador, int ronda, int[] OBJETIVOS_RONDA) {
         Lista<Carta> mejorMano = TrampaGreedy.trampaGreedy(this.getBaraja(), OBJETIVOS_RONDA[ronda]);
 
         System.out.println("\n--- Mano Generada con Trampa Greedy ---");
@@ -557,6 +558,7 @@ public class Mano {
         jokersGenerados = true;
 
         int multiplicador = (sumaJokers == 0) ? 1 : sumaJokers;
+        
 
         System.out.println("-----------------------------------------");
         int puntajeTotalRonda = puntajeRonda * multiplicador;
@@ -576,6 +578,7 @@ public class Mano {
             System.out.println("No alcanzaste el objetivo. Fin de la partida.");
             System.exit(0);
         }
+        return puntajeRonda;
     }
 
 }
