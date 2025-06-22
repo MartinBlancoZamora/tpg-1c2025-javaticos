@@ -1,0 +1,36 @@
+@startuml
+
+package org.ayed.tda.colaPrioridad {
+    class ColaPrioridad<T> {
+        - Vector<T> datos
+        - Comparador<T> comparador
+        --
+        + ColaPrioridad(comparador: Comparador<T>)
+        + ColaPrioridad(colaPrioridad: ColaPrioridad<T>)
+        + agregar(dato: T): void
+        + eliminar(): T
+        + siguiente(): T
+        + tamanio(): int
+        + vacio(): boolean
+        - heapificarHaciaArriba(): void
+        - heapificarHaciaAbajo(): void
+    }
+}
+
+package org.ayed.tda.vector {
+    class Vector<T>
+}
+
+package org.ayed.tda.comparador {
+    interface Comparador<T> {
+        + comparar(a: T, b: T): int
+    }
+}
+
+class ExcepcionColaPrioridad
+
+ColaPrioridad --> Vector : usa
+ColaPrioridad --> Comparador : usa
+ColaPrioridad ..> ExcepcionColaPrioridad : lanza
+@enduml
+

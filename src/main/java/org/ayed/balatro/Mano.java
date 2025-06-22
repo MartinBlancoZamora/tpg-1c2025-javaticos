@@ -6,11 +6,12 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
+import org.ayed.sinergia.Sinergia;
 import org.ayed.tda.lista.Lista;
 import org.ayed.tda.numeroGrande.NumeroGrande;
-import org.ayed.tda.sinergia.Sinergia;
-import org.ayed.tda.trampas.fuerzaBruta;
 import org.ayed.tda.vector.Vector;
+import org.ayed.trampas.TrampaGreedy;
+import org.ayed.trampas.fuerzaBruta;
 
 /**
  * Representa una mano de cartas y jokers. Usa una baraja francesa fija para

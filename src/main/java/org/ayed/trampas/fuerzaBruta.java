@@ -1,9 +1,9 @@
-package org.ayed.tda.trampas;
+package org.ayed.trampas;
 
 import org.ayed.balatro.BarajaFrancesa;
 import org.ayed.balatro.Carta;
+import org.ayed.sinergia.Sinergia;
 import org.ayed.tda.lista.Lista;
-import org.ayed.tda.sinergia.Sinergia;
 import org.ayed.tda.vector.Vector;
 
 public class fuerzaBruta {

@@ -1,4 +1,4 @@
-package org.ayed.tda.sinergia;
+package org.ayed.sinergia;
 
 import java.util.Random;
 

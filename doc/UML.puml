@@ -1,0 +1,82 @@
+@startuml
+
+package org.ayed.balatro {
+
+  class BarajaFrancesa {
+    - cartas : Vector
+    - posicionActual : int
+  }
+
+  class Carta {
+  }
+
+  class Clasificacion {
+    - archivo : String
+    - clasificacion : Vector
+  }
+
+  class RegistroClasificacion {
+    - fechaHora : String
+  }
+
+  class Joker {
+  }
+
+  class Mano {
+    - cartas : Vector
+    - jokers : Vector
+  }
+
+  class Partida {
+  }
+}
+
+package org.ayed.sinergia {
+  class Sinergia {
+    ' Usa grafo de cartas para sinergias
+  }
+}
+
+package org.ayed.trampas {
+  class AlgoritmoGenerativo {
+  }
+  class fuerzaBruta {
+  }
+  class TrampaGreedy {
+  }
+}
+
+package org.ayed.tda.vector {
+  class Vector {
+  }
+}
+
+package org.ayed.tda.lista {
+  class Lista {
+  }
+}
+
+package org.ayed.tda.grafo {
+  class Grafo {
+  }
+}
+
+' Relaciones
+
+BarajaFrancesa *-- Carta : contiene >
+Clasificacion *-- RegistroClasificacion : contiene >
+Mano *-- Carta : contiene >
+Mano *-- Joker : contiene >
+Sinergia *-- Grafo : usa >
+AlgoritmoGenerativo ..> BarajaFrancesa : usa >
+AlgoritmoGenerativo ..> Mano : usa >
+AlgoritmoGenerativo ..> Sinergia : usa >
+fuerzaBruta ..> BarajaFrancesa : usa >
+fuerzaBruta ..> Carta : usa >
+fuerzaBruta ..> Sinergia : usa >
+TrampaGreedy ..> BarajaFrancesa : usa >
+TrampaGreedy ..> Carta : usa >
+TrampaGreedy ..> Sinergia : usa >
+Main ..> Clasificacion : usa >
+Main ..> Partida : usa >
+@enduml

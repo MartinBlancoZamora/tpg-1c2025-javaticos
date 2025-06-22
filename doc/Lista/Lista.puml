@@ -1,0 +1,48 @@
+@startuml
+' https://plantuml.com/class-diagram
+
+package org.ayed.tda.lista {
+
+    class Lista<T> {
+        - Nodo<T> primero
+        - Nodo<T> ultimo
+        - int cantidadDatos
+        --
+        + Lista()
+        + Lista(Nodo<T> primero, Nodo<T> ultimo, int cantidadDatos)
+        + Lista(Lista<T> lista)
+        + getPrimero(): Nodo<T>
+        + setPrimero(Nodo<T>): void
+        + getUltimo(): Nodo<T>
+        + setUltimo(Nodo<T>): void
+        + getCantidadDatos(): int
+        + setCantidadDatos(int): void
+        + agregar(T dato): void
+        + agregar(T dato, int indice): void
+        + eliminar(): T
+        + eliminar(int indice): T
+        + dato(int indice): T
+        + modificarDato(T dato, int indice): void
+        + tamanio(): int
+        + vacio(): boolean
+        + iterador(): Iterador<T>
+        + iterador(int indice): Iterador<T>
+        + getNodo(int indice): Nodo<T>
+    }
+}
+
+class Nodo<T>
+class IteradorLista<T>
+interface Iterador<T> {
+    + haySiguiente(): boolean
+    + siguiente(): void
+    + dato(): T
+}
+
+class ExcepcionLista
+
+Lista --> Nodo : usa
+Lista --> Iterador : implementa con IteradorLista
+Lista ..> ExcepcionLista : lanza
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+package org.ayed.tda.diccionario {
+    class Diccionario<C, V> {
+        - VectorEstatico<Lista<Tupla<C, V>>> datos
+        - double factorDeCarga
+        - int tamanioTabla
+        - int cantidadDatos
+        --
+        + Diccionario(tamanio: int, factorDeCarga: double)
+        + Diccionario(tamanio: int)
+        + Diccionario(diccionario: Diccionario<C, V>)
+        + agregar(clave: C, valor: V): V
+        + eliminar(clave: C): V
+        + obtenerValor(clave: C): V
+        + tamanio(): int
+        + vacio(): boolean
+        + valores(): Lista<V>
+        - hashear(clave: C): int
+        - obtenerIndice(clave: C): int
+        - calcularTamanioTabla(tamanio: int): int
+        - siguientePrimo(n: int): int
+        - esPrimo(n: int): boolean
+    }
+}
+
+package org.ayed.tda.vector {
+    class VectorEstatico<T>
+}
+
+package org.ayed.tda.lista {
+    class Lista<T>
+}
+
+package org.ayed.tda.tupla {
+    class Tupla<C, V> {
+        + clave(): C
+        + valor(): V
+    }
+}
+
+package org.ayed.tda.iterador {
+    interface Iterador<T> {
+        + haySiguiente(): boolean
+        + siguiente(): void
+        + dato(): T
+    }
+}
+
+class ExcepcionDiccionario
+
+Diccionario --> VectorEstatico : usa
+Diccionario --> Lista : usa
+Diccionario --> Tupla : usa
+Diccionario --> Iterador : usa
+Diccionario ..> ExcepcionDiccionario : lanza
+
+@enduml

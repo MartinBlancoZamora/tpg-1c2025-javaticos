@@ -1,9 +1,11 @@
-package org.ayed.balatro;
+package org.ayed.trampas;
 
+import org.ayed.balatro.BarajaFrancesa;
+import org.ayed.balatro.Carta;
+import org.ayed.sinergia.Sinergia;
 import org.ayed.tda.colaPrioridad.ColaPrioridad;
 import org.ayed.tda.comparador.Comparador;
 import org.ayed.tda.lista.Lista;
-import org.ayed.tda.sinergia.Sinergia;
 import org.ayed.tda.vector.Vector;
 
 public class TrampaGreedy {

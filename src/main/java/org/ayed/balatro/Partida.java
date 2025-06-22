@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-import org.ayed.balatro.generativo.AlgoritmoGenerativo;
+import org.ayed.trampas.AlgoritmoGenerativo;
 
 public class Partida {
 
@@ -13,8 +13,6 @@ public class Partida {
     private int puntajeTotal;
     private int rondaAlcanzada;
     private String jugador;
-    private final Joker[] jokers = new Joker[5];
-    private boolean jokersInicializados = false;
 
     public Partida(Scanner scanner) {
         this.scanner = scanner;
@@ -87,7 +85,7 @@ public class Partida {
                         break;
 
                     case 8:
-                        mano.jugarGreedy(jugador, ronda,  OBJETIVOS_RONDA);
+                        mano.jugarGreedy(jugador, ronda, OBJETIVOS_RONDA);
                         rondaAlcanzada = ronda + 1;
                         jugando = false;
                         break;

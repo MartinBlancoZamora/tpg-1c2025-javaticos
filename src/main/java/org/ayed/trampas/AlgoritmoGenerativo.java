@@ -1,4 +1,4 @@
-package org.ayed.balatro.generativo;
+package org.ayed.trampas;
 
 import org.ayed.balatro.BarajaFrancesa;
 import org.ayed.balatro.Mano;
